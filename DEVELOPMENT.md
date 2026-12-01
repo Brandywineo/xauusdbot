@@ -12,7 +12,7 @@ bun install
 bun run dev
 ``
 
-The API listens on `127.0.0.1:9012` by default.
+The API listens on `127.0.0.1:9009` by default. The EA's default telemetry URL is `http://127.0.0.1:9009`; plain HTTP is accepted only for loopback addresses. Use HTTPS for remote endpoints.
 
 ## Dashboard
 
