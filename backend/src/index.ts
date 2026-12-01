@@ -1,4 +1,4 @@
-const port = Number(Bun.env.PORT ?? 9012);
+const port = Number(Bun.env.PORT ?? 9009);
 const host = Bun.env.HOST ?? "127.0.0.1";
 const agentToken = Bun.env.GOLDPILOT_AGENT_TOKEN;
 
