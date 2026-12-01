@@ -25,7 +25,7 @@ The existing InvestFund read-only bridge remains unchanged. GoldPilot has its ow
 
 ## Development
 
-Backend:
+Backend (defaults to 127.0.0.1:9009):
 
 ```bash
 bun install
