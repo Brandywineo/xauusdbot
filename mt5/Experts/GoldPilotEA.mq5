@@ -7,7 +7,7 @@
 input group "GoldPilot identity"
 input long   InpMagicNumber = 731201;
 input string InpAgentId = "mt5-demo-gold-01";
-input string InpApiBaseUrl = "https://YOUR-GOLDPILOT-HOST";
+input string InpApiBaseUrl = "http://127.0.0.1:9009";
 input string InpAgentToken = "";
 
 input group "Trading safety"
@@ -366,8 +366,10 @@ void ManageTrailingStops()
 
 void SendHeartbeat()
 {
-   if(!InpEnableTelemetry || InpAgentToken == "" ||
-      StringFind(InpApiBaseUrl, "https://") != 0) return;
+   bool secureRemote = (StringFind(InpApiBaseUrl, "https://") == 0);
+   bool localLoopback = (StringFind(InpApiBaseUrl, "http://127.0.0.1:") == 0 ||
+                         StringFind(InpApiBaseUrl, "http://localhost:") == 0);
+   if(!InpEnableTelemetry || InpAgentToken == "" || (!secureRemote && !localLoopback)) return;
 
    MqlTick tick;
    if(!SymbolInfoTick(_Symbol, tick)) return;
